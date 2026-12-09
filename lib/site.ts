@@ -18,6 +18,7 @@ export const navItems: { href: string; label: Text }[] = [
   { href: '/data-hub', label: { en: 'Data', fr: 'Données' } },
   { href: '/reports', label: { en: 'Library', fr: 'Publications' } },
   { href: '/gallery', label: { en: 'Gallery', fr: 'Galerie' } },
+  { href: '/get-involved', label: { en: 'Get involved', fr: 'Participer' } },
 ]
 
 export const joinLabel: Text = { en: 'Join the CoP', fr: 'Rejoindre la CoP' }

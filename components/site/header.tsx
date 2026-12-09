@@ -167,7 +167,8 @@ export function Header({ lang }: { lang: Lang }) {
           </span>
         </Link>
 
-        <nav aria-label={t('Main', 'Principale')} className="hidden items-center xl:flex min-[1400px]:gap-1">
+        {/* French labels are longer, so the French menu needs a wider screen to sit in one row. */}
+        <nav aria-label={t('Main', 'Principale')} className={`hidden items-center min-[1400px]:gap-1 ${lang === 'fr' ? 'min-[1440px]:flex' : 'xl:flex'}`}>
           {navItems.map((item) => {
             const current = isCurrent(item.href)
             return (
@@ -175,7 +176,7 @@ export function Header({ lang }: { lang: Lang }) {
                 key={item.href}
                 href={localHref(lang, item.href)}
                 aria-current={current ? 'page' : undefined}
-                className={`rounded-full whitespace-nowrap px-2.5 py-2 font-display text-[0.97rem] font-semibold transition-colors duration-150 min-[1400px]:px-3.5 min-[1400px]:text-[1.02rem] 2xl:px-4 ${
+                className={`rounded-full whitespace-nowrap px-2.5 py-2 font-display text-[0.97rem] font-semibold transition-colors duration-150 min-[1400px]:px-3 min-[1400px]:text-[1.02rem] 2xl:px-4 ${
                   current ? 'bg-sand text-ink' : 'text-white hover:bg-white/15'
                 }`}
               >
@@ -195,7 +196,7 @@ export function Header({ lang }: { lang: Lang }) {
             onClick={() => setOpen(true)}
             aria-haspopup="dialog"
             aria-expanded={open}
-            className="grid size-12 place-items-center rounded-full bg-brown text-white active:scale-95 xl:hidden"
+            className={`grid size-12 place-items-center rounded-full bg-brown text-white active:scale-95 ${lang === 'fr' ? 'min-[1440px]:hidden' : 'xl:hidden'}`}
           >
             <Menu className="size-6" aria-hidden="true" />
             <span className="sr-only">{t('Open menu', 'Ouvrir le menu')}</span>

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Mail, MapPin } from 'lucide-react'
 import { localHref, translator, type Lang } from '@/lib/i18n'
-import { contactEmail, joinLabel, navItems, partnerLinks, socialLinks } from '@/lib/site'
+import { contactEmail, navItems, partnerLinks, socialLinks } from '@/lib/site'
 import { Mark } from './header'
 import { MotionSwitch } from './motion-switch'
 
@@ -15,7 +15,7 @@ const socialIcons: Record<string, string> = {
 /** Three clean columns on indigo, with the community's photos faded into the background. */
 export function Footer({ lang }: { lang: Lang }) {
   const t = translator(lang)
-  const links = [{ href: '/', label: { en: 'Home', fr: 'Accueil' } }, ...navItems, { href: '/get-involved', label: joinLabel }]
+  const links = [{ href: '/', label: { en: 'Home', fr: 'Accueil' } }, ...navItems]
   const logos = [
     { name: 'MINEDUB', src: '/logos/minedub.webp', url: partnerLinks.minedub, w: 562, h: 600, size: 'h-14' },
     { name: 'eBASE Africa', src: '/logos/ebase.svg', url: partnerLinks.ebase, w: 1000, h: 387, size: 'h-8' },

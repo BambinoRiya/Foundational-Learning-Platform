@@ -136,39 +136,3 @@ export function CycleDrawing({ labels, className = '' }: { labels: [string, stri
     </svg>
   )
 }
-
-/** Records wait on a phone while there is no signal, then travel to the shared data once it returns. */
-export function OfflineDrawing({ className = '' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 560 420" className={className} aria-hidden="true" focusable="false">
-      <path id="offline-route" d="M170 210C250 40 330 40 430 190" fill="none" stroke="#fff" strokeOpacity="0.5" strokeWidth="6" strokeLinecap="round" strokeDasharray="1 16" />
-      {[0, 1, 2, 3].map((i) => (
-        <path
-          key={i}
-          d="M0-15 15 0 0 15-15 0Z"
-          fill="var(--sand)"
-          style={{ offsetPath: "path('M170 210C250 40 330 40 430 190')", offsetRotate: '0deg', animation: `travel 5.2s var(--ease-out) ${i * -1.3}s infinite` } as CSSProperties}
-        />
-      ))}
-      <rect x="60" y="70" width="180" height="320" rx="34" fill="var(--brown)" />
-      <rect x="76" y="90" width="148" height="280" rx="20" fill="#fff" />
-      <g fill="none" stroke="var(--clay)" strokeWidth="9" strokeLinecap="round">
-        <path d="M122 138c16-14 40-14 56 0" />
-        <path d="M136 155c8-7 20-7 28 0" />
-        <path d="M124 118 178 172" stroke="var(--ink)" />
-      </g>
-      {[0, 1, 2, 3].map((i) => (
-        <g key={i}>
-          <rect x="94" y={196 + i * 40} width="112" height="28" rx="9" fill={i === 3 ? 'var(--mint)' : 'var(--ash)'} />
-          <path d={`M110 ${203 + i * 40}l7 7-7 7-7-7Z`} fill="var(--leaf)" />
-          <rect x="126" y={206 + i * 40} width={[62, 48, 66, 40][i]} height="8" rx="4" fill="var(--ink)" opacity="0.55" />
-        </g>
-      ))}
-      <g>
-        <path d="M430 180 530 280 430 380 330 280Z" fill="var(--leaf)" stroke="var(--leaf)" strokeWidth="12" strokeLinejoin="round" />
-        <path d="M430 214 496 280 430 346 364 280Z" fill="none" stroke="#fff" strokeWidth="7" strokeDasharray="10 10" strokeLinecap="round" />
-        <path d="M430 246 464 280 430 314 396 280Z" fill="var(--sand)" className="fill-box" style={{ animation: 'breathe 2.6s ease-in-out infinite' }} />
-      </g>
-    </svg>
-  )
-}

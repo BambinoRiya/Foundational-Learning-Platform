@@ -1,6 +1,4 @@
 import Link from 'next/link'
-import { ShieldCheck, WifiOff } from 'lucide-react'
-import { OfflineDrawing } from '@/components/site/drawings'
 import { RatingKey, RegionRatings } from '@/components/site/evidence-ratings'
 import { PageHero } from '@/components/site/page-hero'
 import { PdfReader } from '@/components/site/pdf-reader'
@@ -22,8 +20,8 @@ export async function generateMetadata({ params }: Props) {
     '/regions/northwest',
     { en: 'Northwest', fr: 'Nord-Ouest' },
     {
-      en: 'The Northwest community of practice started in Bamenda in November 2025. Its eight research questions, the Bamenda Charter and the learning agenda.',
-      fr: 'La communauté du Nord-Ouest a démarré à Bamenda en novembre 2025. Ses huit questions de recherche, la Charte de Bamenda et le programme d’apprentissage.',
+      en: 'The Northwest community of practice started in Bamenda in November 2025. Its eight research questions and the learning agenda.',
+      fr: 'La communauté du Nord-Ouest a démarré à Bamenda en novembre 2025. Ses huit questions de recherche et le programme d’apprentissage.',
     },
   )
 }
@@ -62,28 +60,6 @@ export default async function NorthwestPage({ params }: Props) {
           </h2>
           <div className="mt-10 lg:mt-14">
             <QuestionExplorer items={northwestQuestions.map((q) => ({ icon: q.icon, label: t(q.label), questions: [t(q.question)] }))} />
-          </div>
-        </div>
-      </section>
-
-      <section className="grain section overflow-hidden bg-pine text-white" aria-labelledby="charter-title">
-        <div className="wrap grid items-center gap-x-[6vw] gap-y-10 lg:grid-cols-2">
-          <OfflineDrawing className="mx-auto w-full max-w-[42rem]" />
-          <div>
-            <h2 id="charter-title" className="display-2">
-              {t('The Bamenda Charter', 'La Charte de Bamenda')}
-            </h2>
-            <p className="lead mt-5 max-w-[40ch]">{t('The binding rules members adopted in November 2025.', 'Les règles contraignantes adoptées par les membres en novembre 2025.')}</p>
-            <ul className="mt-9 space-y-7">
-              <li className="flex items-center gap-6">
-                <ShieldCheck className="size-16 shrink-0 text-sand" strokeWidth={1.8} aria-hidden="true" />
-                <p className="display-3 max-w-[18ch]">{t('Share data safely', 'Partager les données en sécurité')}</p>
-              </li>
-              <li className="flex items-center gap-6">
-                <WifiOff className="size-16 shrink-0 text-sand" strokeWidth={1.8} aria-hidden="true" />
-                <p className="display-3 max-w-[18ch]">{t('Use tools that work without internet', 'Utiliser des outils qui marchent sans internet')}</p>
-              </li>
-            </ul>
           </div>
         </div>
       </section>
