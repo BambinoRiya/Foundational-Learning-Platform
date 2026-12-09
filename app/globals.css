@@ -1,47 +1,83 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
 @import 'tw-animate-css';
+
+/* Only these folders hold class names. Scanning the whole project made every save very slow. */
+@source '../app';
+@source '../components';
+@source '../lib';
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * The palette comes from ndop, the indigo resist-dyed cloth of the Cameroon
+ * Grassfields that covers the tables in the Bamenda workshop photos, with the
+ * red and yellow of toghu embroidery and eBASE green.
+ */
 :root {
-  /* eBASE Africa Brand Colors — Clean Light Theme */
-  --background: #ffffff;
-  --surface: #f5f4f2;
-  --surface-raised: #ffffff;
-  --foreground: #4b371c;
-  --body: #5d4730;
-  --muted-text: #9a8976;
-  --green-accent: #009e60;
-  --blue-accent: #89d0f0;
-  --purple-accent: #cfcfe1;
-  --border-color: rgba(0, 158, 96, 0.15);
-  --border-subtle: rgba(93, 71, 48, 0.08);
+  /* The two brand colours, green first, then brown. */
+  --leaf: #009e60;
+  --brown: #4b371c;
+  /* The same green a step deeper, for any surface that carries small white text (4.7:1). */
+  --forest: #008551;
+  --pine: #005c3b;
+  --soil: #2e2212;
+  --clay: #a8834f;
+  --sand: #ead8b6;
+  --mint: #d3ecdf;
+  --ink: #1c1814;
+  --mute: #5d554b;
+  --ash: #e7e3dc;
+  --mist: #f4f1ec;
 
-  /* Shadcn tokens mapped to eBASE brand */
+  --gutter: clamp(1.25rem, 5vw, 6rem);
+  --section: clamp(4.5rem, 9vw, 9rem);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Tokens used by components/ui */
+  --background: #ffffff;
+  --foreground: var(--ink);
   --card: #ffffff;
-  --card-foreground: #4b371c;
+  --card-foreground: var(--ink);
   --popover: #ffffff;
-  --popover-foreground: #4b371c;
-  --primary: #009e60;
+  --popover-foreground: var(--ink);
+  --primary: var(--forest);
   --primary-foreground: #ffffff;
-  --secondary: #f5f4f2;
-  --secondary-foreground: #5d4730;
-  --muted: #f5f4f2;
-  --muted-foreground: #9a8976;
-  --accent: #89d0f0;
-  --accent-foreground: #4b371c;
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: rgba(0, 158, 96, 0.15);
-  --input: #f5f4f2;
-  --ring: #009e60;
-  --radius: 0.75rem;
+  --secondary: var(--mist);
+  --secondary-foreground: var(--ink);
+  --muted: var(--mist);
+  --muted-foreground: var(--mute);
+  --accent: var(--mint);
+  --accent-foreground: var(--ink);
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: #d9d3c8;
+  --input: #d9d3c8;
+  --ring: var(--leaf);
+  --radius: 1rem;
+}
+
+/* Calmer weights everywhere: what was extra bold is now bold, and bold is a touch lighter. */
+@theme {
+  --font-weight-extrabold: 700;
+  --font-weight-bold: 650;
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), 'Inter', sans-serif;
-  --font-serif: var(--font-playfair), 'Playfair Display', serif;
-  --font-mono: 'Geist Mono', monospace;
+  --font-sans: var(--font-digits), var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-heading), system-ui, sans-serif;
+
+  --color-leaf: var(--leaf);
+  --color-brown: var(--brown);
+  --color-forest: var(--forest);
+  --color-pine: var(--pine);
+  --color-soil: var(--soil);
+  --color-clay: var(--clay);
+  --color-sand: var(--sand);
+  --color-mint: var(--mint);
+  --color-ink: var(--ink);
+  --color-ash: var(--ash);
+  --color-mist: var(--mist);
+  --color-mute: var(--mute);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -62,6 +98,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -70,97 +107,760 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
+
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
   }
+
   body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    @apply bg-white font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-serif);
-    color: var(--foreground);
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  a,
+  summary,
+  select {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+
+  /* Visible on every colour: dark ring with a white halo. */
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fff;
+  }
+
+  ::selection {
+    background: var(--mint);
+    color: var(--ink);
   }
 }
 
-/* Utility classes for COP platform */
-.cop-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 112rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .section {
+    padding-block: var(--section);
+  }
+
+  .display-1 {
+    font-family: var(--font-display);
+    font-weight: 680;
+    font-size: clamp(2.5rem, 5.4vw, 5.6rem);
+    line-height: 1;
+    letter-spacing: -0.022em;
+  }
+
+  .display-2 {
+    font-family: var(--font-display);
+    font-weight: 680;
+    font-size: clamp(2rem, 3.7vw, 3.8rem);
+    line-height: 1.04;
+    letter-spacing: -0.018em;
+  }
+
+  .display-3 {
+    font-family: var(--font-display);
+    font-weight: 620;
+    font-size: clamp(1.5rem, 2.2vw, 2.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+  }
+
+  .lead {
+    font-size: clamp(1.125rem, 1.35vw, 1.4rem);
+    line-height: 1.5;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.7rem 1.6rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 620;
+    font-size: 1.0625rem;
+    line-height: 1.15;
+    text-align: center;
+    transition:
+      background-color 180ms var(--ease-out),
+      color 180ms var(--ease-out),
+      transform 160ms var(--ease-out);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-green {
+    background: var(--forest);
+    color: #fff;
+  }
+
+  .btn-brown {
+    background: var(--brown);
+    color: #fff;
+  }
+
+  .btn-white {
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .btn-line {
+    border: 2px solid currentColor;
+  }
+
+  @media (hover: hover) {
+    .btn-green:hover {
+      background: var(--pine);
+    }
+
+    .btn-brown:hover {
+      background: var(--soil);
+    }
+
+    .btn-white:hover {
+      background: var(--mint);
+    }
+
+    .btn-line:hover {
+      background: color-mix(in srgb, currentColor 14%, transparent);
+    }
+  }
+
+  .link {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    transition: text-decoration-color 180ms var(--ease-out);
+  }
+
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Printed, slightly rough surface. The speckle is transparent, so it sits on any colour. */
+  .grain {
+    background-image: url('/textures-grain.png');
+    background-size: 150px 150px;
+  }
+
+  /* Ndop cloth. Drawn as masks so one file takes any colour through `color`. */
+  .ndop-band {
+    --band: 3.75rem;
+    height: var(--band);
+    background: currentColor;
+    mask: url('/patterns/band.svg') repeat-x 0 0 / auto var(--band);
+  }
+
+  .ndop-field {
+    --tile: 22rem;
+    background: currentColor;
+    mask: url('/patterns/field.svg') repeat 0 0 / var(--tile) var(--tile);
+  }
+
+  .ndop-ring {
+    background: currentColor;
+    mask: url('/patterns/ring.svg') no-repeat center / 100% 100%;
+  }
+
+  .scroll-x {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .scroll-x::-webkit-scrollbar {
+    display: none;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.1rem;
+    border-radius: 1rem;
+    border: 2px solid #8f8676;
+    background: #fff;
+    color: var(--ink);
+    font-size: 1.0625rem;
+    transition: border-color 180ms var(--ease-out);
+  }
+
+  .field::placeholder {
+    color: #6e6558;
+  }
+
+  .field:hover {
+    border-color: var(--forest);
+  }
 }
 
-.eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--green-accent);
+/* News strip */
+@keyframes strip-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-.glass-card {
-  background: rgba(255, 255, 255, 0.95);
-  border: 2px solid var(--green-accent);
-  border-radius: var(--radius);
+.strip-track {
+  animation: strip-right 60s linear infinite;
 }
 
-.glow-green {
-  box-shadow: 0 4px 16px rgba(0, 158, 96, 0.1);
+.strip-paused .strip-track {
+  animation-play-state: paused;
 }
 
-.section-divider {
-  border-top: 1px solid var(--border-subtle);
+/* Landing: small photos fly in and settle into a wall, the wall turns to dusk, and then single tiles light up. */
+.tiles {
+  perspective: 1200px;
 }
 
-/* Badge styles */
-.badge-open {
-  background: rgba(0, 158, 96, 0.1);
-  color: var(--green-accent);
-  border: 1px solid var(--green-accent);
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+.tile-photo {
+  background-image: url('/photos/mosaic-1680.webp');
+  background-size: 700% 400%;
 }
 
-.badge-request {
-  background: rgba(137, 208, 240, 0.1);
-  color: var(--blue-accent);
-  border: 1px solid var(--blue-accent);
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+@media (min-width: 64rem) {
+  .tile-photo {
+    background-image: url('/photos/mosaic-2800.webp');
+  }
 }
 
-.badge-restricted {
-  background: rgba(207, 207, 225, 0.15);
-  color: #5d4730;
-  border: 1px solid var(--purple-accent);
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+.tile-wash {
+  opacity: 0.66;
 }
 
-/* Radial glow backgrounds */
-.hero-glow {
-  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(0, 158, 96, 0.06) 0%, transparent 60%);
+/* The "Join the CoP" panel opens from its button. */
+@keyframes join-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 -0.35rem;
+  }
 }
 
-.section-glow {
-  background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(0, 158, 96, 0.03) 0%, transparent 60%);
+/* A bead drops onto its thread: the PASEC pre-primary chart. */
+@keyframes bead-in {
+  from {
+    opacity: 0;
+    scale: 0.3;
+    translate: 0 -0.6rem;
+  }
+  65% {
+    opacity: 1;
+    scale: 1.12;
+    translate: 0 0;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes tile-in {
+  from {
+    transform: translate3d(var(--dx), var(--dy), 260px) rotateY(var(--turn)) rotateX(18deg);
+    opacity: 0;
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes tile-dusk {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.66;
+  }
+}
+
+@keyframes tile-glow {
+  0%,
+  13%,
+  100% {
+    opacity: 0.66;
+  }
+  3.5%,
+  9% {
+    opacity: 0.02;
+  }
+}
+
+.tile {
+  animation: tile-in 1200ms var(--wait) var(--ease-out) both;
+}
+
+.tile-wash {
+  animation:
+    tile-dusk 1100ms 1500ms ease-out backwards,
+    tile-glow 32.4s var(--glow) linear infinite;
+}
+
+/* Keeps the words readable, whichever tile is lit behind them. */
+.hero-dusk {
+  background: linear-gradient(color-mix(in srgb, var(--soil) 8%, transparent), color-mix(in srgb, var(--soil) 72%, transparent) 30% 72%, color-mix(in srgb, var(--soil) 8%, transparent));
+}
+
+@media (min-width: 64rem) {
+  .hero-dusk {
+    background: radial-gradient(62% 70% at 50% 46%, color-mix(in srgb, var(--soil) 80%, transparent) 34%, transparent 100%);
+  }
+}
+
+/* The photo melts into the colour of its slide, upwards on phones and sideways on large screens. */
+.hero-fade {
+  background: linear-gradient(to top, var(--tone) 2%, color-mix(in srgb, var(--tone) 55%, transparent) 24%, transparent 55%);
+}
+
+@media (min-width: 64rem) {
+  .hero-fade {
+    background: linear-gradient(to right, var(--tone) 1%, color-mix(in srgb, var(--tone) 80%, transparent) 18%, color-mix(in srgb, var(--tone) 30%, transparent) 42%, transparent 66%);
+  }
+}
+
+/* The grain thins out where the photo begins, so there is no edge to see. */
+.hero-grain {
+  mask: linear-gradient(to top, #000 40%, transparent 62%);
+}
+
+@media (min-width: 64rem) {
+  .hero-grain {
+    mask: linear-gradient(to right, #000 28%, transparent 58%);
+  }
+}
+
+/* Between slides, patches of the next colour are sewn over the old picture, then open onto the new one. */
+@keyframes patch {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  34%,
+  62% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.03);
+    opacity: 0;
+  }
+}
+
+.hero-patches {
+  pointer-events: none;
+}
+
+.hero-patches span {
+  animation: patch 1200ms ease-in-out both;
+}
+
+@keyframes hero-appear {
+  from {
+    visibility: hidden;
+  }
+}
+
+.hero-arrives {
+  animation: hero-appear 1ms 745ms step-end backwards;
+}
+
+@keyframes hero-drift {
+  from {
+    transform: scale(1.09);
+  }
+}
+
+.hero-drift {
+  animation: hero-drift 9s linear;
+}
+
+@keyframes hero-words {
+  from {
+    transform: translate3d(0, 1.5rem, 0);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-first .hero-words > *,
+.hero-moving .hero-words > * {
+  animation: hero-words 700ms 620ms var(--ease-out) both;
+}
+
+.hero-first .hero-words > :nth-child(2),
+.hero-moving .hero-words > :nth-child(2) {
+  animation-delay: 710ms;
+}
+
+.hero-first .hero-words > :nth-child(3),
+.hero-moving .hero-words > :nth-child(3) {
+  animation-delay: 800ms;
+}
+
+/* Photo cards: the photo darkens into its colour behind the words. */
+.card-fade {
+  background: linear-gradient(to top, var(--tone) 6%, color-mix(in srgb, var(--tone) 72%, transparent) 34%, transparent 70%);
+}
+
+/* Page tops: the words rise in one after another, and the photo settles slowly. */
+@keyframes page-words {
+  from {
+    transform: translate3d(0, 1rem, 0);
+    opacity: 0;
+  }
+}
+
+.page-words > * {
+  animation: page-words 650ms 80ms var(--ease-out) both;
+}
+
+.page-words > :nth-child(2) {
+  animation-delay: 170ms;
+}
+
+.page-words > :nth-child(3) {
+  animation-delay: 260ms;
+}
+
+.page-words > :nth-child(4) {
+  animation-delay: 350ms;
+}
+
+.page-drift {
+  animation: hero-drift 9s var(--ease-out);
+}
+
+.page-grain {
+  mask: linear-gradient(to top, #000 42%, transparent 64%);
+}
+
+@media (min-width: 64rem) {
+  .page-grain {
+    mask: linear-gradient(to right, #000 30%, transparent 56%);
+  }
+}
+
+/* A slow ring around the play button. */
+@keyframes play-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  70%,
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.play-ring {
+  animation: play-ring 2.8s var(--ease-out) infinite;
+}
+
+/* Explanatory drawings */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.14);
+  }
+}
+
+@keyframes travel {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* From a source (--dx, --dy) to the hub in the middle. */
+@keyframes flow {
+  0% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+}
+
+/* A magnifier that looks from square to square. */
+@keyframes look {
+  0%,
+  22% {
+    transform: translate(0, 0);
+  }
+  30%,
+  52% {
+    transform: translate(150px, -42px);
+  }
+  60%,
+  86% {
+    transform: translate(92px, 78px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes blink-on {
+  0%,
+  28% {
+    opacity: 1;
+  }
+  36%,
+  92% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ping-out {
+  from {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.spin-slow {
+  animation: spin 40s linear infinite;
+}
+
+.fill-box {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+[data-still] *,
+[data-still] *::before,
+[data-still] *::after {
+  animation-play-state: paused !important;
+}
+
+/* These bring something in from nothing, so pausing them would hide it. */
+[data-still] .hero-moving *,
+[data-still] .hero-first *,
+[data-still] .hero-arrives,
+[data-still] .tile,
+[data-still] .tile-wash,
+[data-still] .page-words > * {
+  animation: none !important;
+}
+
+[data-still] .hero-patches {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .strip-track,
+  .tile-wash,
+  .play-ring {
+    animation: none;
+    transform: none;
+  }
+
+  .hero-patches {
+    display: none;
+  }
+}
+
+/* Text layer that makes PDF pages selectable and searchable (from pdf.js). */
+.pdf-text {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  text-align: initial;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 1;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+
+.pdf-text span,
+.pdf-text br {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.pdf-text > :not(.markedContent),
+.pdf-text .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+
+.pdf-text .markedContent {
+  display: contents;
+}
+
+.pdf-text ::selection {
+  background: rgb(0 158 96 / 0.3);
+  color: transparent;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* A book standing up, turned a little so its pages show. */
+.book {
+  perspective: 1100px;
+}
+
+.book-body {
+  transform-style: preserve-3d;
+  transform: rotateY(-27deg);
+  transition: transform 600ms var(--ease-out);
+}
+
+.group:hover .book-body,
+.group:focus-visible .book-body {
+  transform: translateY(-3%) rotateY(-9deg);
+}
+
+.book-front {
+  border-radius: 2px 4px 4px 2px;
+  background: #fff;
+  transform: translateZ(calc(var(--thick) / 2));
+  box-shadow: inset 0 0 0 1px rgb(46 34 18 / 0.12);
+}
+
+/* The fold beside the spine. */
+.book-front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgb(0 0 0 / 0.2), rgb(255 255 255 / 0.28) 2.2%, rgb(0 0 0 / 0.14) 4.2%, transparent 7%);
+}
+
+.book-back {
+  border-radius: 2px 4px 4px 2px;
+  background: #d6cfc3;
+  transform: translateZ(calc(var(--thick) / -2));
+}
+
+.book-pages {
+  top: 3px;
+  bottom: 3px;
+  right: 3px;
+  width: var(--thick);
+  background: repeating-linear-gradient(to right, #fff 0 2px, #dcd5ca 2px 3px);
+  transform: translateX(50%) rotateY(90deg);
+}
+
+.book-shadow {
+  width: 108%;
+  height: 1.6rem;
+  margin-top: -0.75rem;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(30 22 12 / 0.55), transparent);
+  position: relative;
+  z-index: -1;
+}
+
+/* The photos are washed in indigo in the file itself, so white words stay clear on them. */
+.footer-photos {
+  background: url('/photos/footer-green.webp') center / cover;
 }

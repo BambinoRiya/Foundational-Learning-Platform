@@ -1,0 +1,735 @@
+/* Site colours and type for the EPPI-Mapper export. */
+@font-face {
+  font-family: Gabarito;
+  src: url('/fonts/gabarito.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Atkinson;
+  src: url('/fonts/atkinson.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* Plain digits: Atkinson draws zero with a slash. */
+@font-face {
+  font-family: Digits;
+  src: url('/fonts/gabarito.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+30-39;
+}
+
+html,
+button,
+input,
+select {
+  font-family: Digits, Atkinson, system-ui, sans-serif;
+}
+body {
+  color: #1c1814;
+}
+*:focus-visible {
+  outline: 3px solid #009e60;
+  outline-offset: -3px;
+}
+.loader {
+  background: #008551;
+}
+.loader span.spinner {
+  border-color: #fff;
+  border-bottom-color: transparent;
+  border-top-color: transparent;
+}
+
+/* Toolbar */
+.menu {
+  background: #4b371c;
+  border: 0;
+  padding: 8px;
+}
+.menu .menu-item {
+  background: transparent;
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 8px 14px 8px 10px;
+}
+.menu .menu-item span {
+  font-family: Gabarito, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+}
+.menu .menu-item:hover,
+.menu .menu-item:focus,
+.menu .menu-item:active {
+  background: #d3ecdf;
+  color: #1c1814;
+}
+.menu .menu-item[aria-checked='true'] {
+  background: #ead8b6;
+  color: #1c1814;
+}
+.menu .style-picker .menu-item {
+  padding: 8px 12px 8px 8px;
+}
+.menu-accessibility,
+.embedded .menu-expand {
+  display: none !important;
+}
+
+.embedded .header {
+  display: none !important;
+}
+.header-basic {
+  font-family: Gabarito, system-ui, sans-serif;
+}
+
+/* Grid */
+.wrapper {
+  margin: 8px 8px 0;
+}
+.pivot-table {
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+.pivot-table table thead th,
+.pivot-table table tbody th {
+  border: 2px solid #fff;
+  padding: 7px 8px;
+  text-overflow: clip;
+  font-weight: 600;
+}
+.pivot-table .top-head th.level-1 {
+  background: #4b371c !important;
+  font-family: Gabarito, system-ui, sans-serif;
+  font-size: 14px;
+}
+.pivot-table .top-head th.level-2 {
+  background: #008551 !important;
+  color: #fff !important;
+}
+.pivot-table .side-head th.level-1:not(.collapsed) {
+  background: #4b371c !important;
+  font-family: Gabarito, system-ui, sans-serif;
+  font-size: 14px;
+  width: 34px;
+  min-width: 34px;
+  max-width: 34px;
+  padding: 8px 6px;
+  writing-mode: vertical-rl;
+}
+.pivot-table .side-head th.level-1 svg,
+.pivot-table .top-head th.level-1 svg {
+  display: none !important;
+}
+.pivot-table .side-head th.level-2 {
+  background: #63492a !important;
+  color: #fff !important;
+  width: 138px;
+  min-width: 138px;
+  max-width: 138px;
+}
+.pivot-table table tbody td {
+  border: 2px solid #fff;
+}
+.body table tbody td.cell div.data-wrapper,
+.body table tbody td.cell div.pie-wrapper,
+.body table tbody td.cell div.mosaic-wrapper {
+  background-color: #ece8e1;
+  border-radius: 10px;
+}
+.body table tbody td.cell:not(.none) div.data-wrapper:hover {
+  background-color: #d3ecdf;
+}
+.body table tbody td.cell.none div.data-wrapper {
+  background-color: #fff;
+  box-shadow: inset 0 0 0 2px #e7e3dc;
+}
+.body {
+  scrollbar-color: #008551 #e7e3dc;
+}
+
+/* Legend */
+.footer {
+  height: 44px;
+  padding: 0 14px;
+  font-size: 13px;
+  line-height: 1.3;
+  gap: 18px;
+}
+.footer .legend {
+  flex: none;
+  font-weight: 600;
+}
+.footer .legend::before {
+  content: 'First author:';
+}
+html[lang='fr'] .footer .legend::before {
+  content: 'Premier auteur :';
+}
+.footer .legend .dot {
+  width: 13px;
+  height: 13px;
+  margin: 0 5px 0 10px;
+  vertical-align: -1px;
+}
+.footer .inner {
+  font-size: 12px;
+  color: #5d554b;
+}
+.footer .inner svg {
+  width: 15px;
+  height: 15px;
+}
+a,
+.footer a {
+  color: #008551;
+}
+.tooltip .count span {
+  background: #008551;
+}
+
+/* Panels: filters, the list of studies, and the note about the map */
+.veil {
+  background: rgb(46 34 18 / 0.72);
+}
+.settings,
+.reader,
+.accessibility {
+  max-width: 100%;
+  color: #1c1814;
+}
+.settings > div.title,
+.reader > div.title,
+.reader > div.title span,
+.accessibility > div.title {
+  font-family: Gabarito, system-ui, sans-serif;
+  font-weight: 800;
+}
+.btn {
+  border: 0;
+  border-radius: 999px;
+  background: #4b371c;
+  font-family: Gabarito, system-ui, sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) {
+  background: #008551;
+  color: #fff;
+}
+.btn:disabled {
+  opacity: 0.45;
+}
+
+/* The round button that closes a panel. Its cross is drawn, so it stays sharp. */
+.reader > div.title .close,
+.accessibility > div.title .close {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  font-size: 0;
+}
+.reader > div.title .close::before,
+.reader > div.title .close::after,
+.accessibility > div.title .close::before,
+.accessibility > div.title .close::after {
+  content: '';
+  position: absolute;
+  top: 21px;
+  left: 14px;
+  width: 16px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.reader > div.title .close::after,
+.accessibility > div.title .close::after {
+  transform: rotate(-45deg);
+}
+
+/* Filters */
+.settings > div.title {
+  margin: 0;
+  background: #fff;
+}
+.settings > div.title > button.btnSettings {
+  border: 0;
+  background: #4b371c;
+  color: #fff;
+  font-family: Gabarito, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.settings > div.title > button.btnSettings:hover {
+  background: #008551;
+  color: #fff;
+}
+.settings > div.title > button.disabled {
+  background: #e7e3dc;
+  color: #1c1814;
+  opacity: 0.6;
+}
+.settings.open {
+  overflow-y: auto;
+  background: #f4f1ec;
+}
+.settings > div.title {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.settings div.filter-wrapper,
+.settings div.filter-type-wrapper {
+  position: relative;
+  top: auto;
+  bottom: auto;
+  overflow: visible;
+  border: 0;
+  background: none;
+}
+.settings div.filter-wrapper {
+  padding-bottom: 24px;
+}
+.settings div.filter-type-wrapper li span {
+  max-width: calc(100% - 36px);
+}
+.settings div.filter-wrapper #filterClearButton {
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #4b371c;
+  color: #fff;
+  font: 700 14px/1 Gabarito, system-ui, sans-serif;
+  cursor: pointer;
+}
+.settings div.filter-wrapper #filterClearButton:hover {
+  background: #008551;
+}
+.settings h2 {
+  font-family: Gabarito, system-ui, sans-serif;
+}
+.settings li svg,
+.reader-filter li svg {
+  color: #008551;
+  fill: #008551;
+}
+
+.settings:focus,
+.reader:focus {
+  outline: none;
+}
+
+/* The list of studies */
+.reader.open,
+.accessibility.open {
+  left: 0;
+  right: 0;
+  width: 100%;
+  display: flex !important;
+  flex-direction: column;
+}
+.reader > div.title,
+.accessibility > div.title {
+  flex: none;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 12px 16px;
+  background: #fff;
+  border-bottom: 0;
+}
+.reader > div.title > div {
+  align-items: center;
+  gap: 10px;
+}
+.reader > div.title > div:first-child {
+  flex: none;
+}
+.reader > div.title > div:last-child {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.reader > div.title > div:first-child > button {
+  margin: 0;
+}
+.reader > div.title {
+  justify-content: flex-start;
+}
+.reader > div.title span {
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+#filter-options,
+#searchFilter {
+  float: none;
+  height: 44px;
+  margin: 0;
+  padding: 0 16px;
+  border: 2px solid #8f8676;
+  border-radius: 999px;
+  background: #fff;
+  color: #1c1814;
+  font: 500 16px/1 Digits, Atkinson, system-ui, sans-serif;
+}
+#searchFilter {
+  flex: 1 1 8rem;
+  min-width: 0;
+  max-width: 20rem;
+}
+#searchFilter:focus,
+#filter-options:focus {
+  border-color: #008551;
+  box-shadow: none;
+}
+.dropdown {
+  flex: none;
+  width: auto;
+}
+.dropdown .dropdown-toggle {
+  width: auto;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  background: #008551;
+  color: #fff;
+  font-size: 16px;
+}
+.dropdown .dropdown-toggle:hover,
+.dropdown:hover .dropdown-toggle {
+  background: #005c3b;
+  color: #fff;
+}
+.dropdown .dropdown-content {
+  right: 0;
+  width: max-content;
+  padding: 8px;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgb(46 34 18 / 0.28);
+}
+.dropdown .dropdown-content a {
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 12px;
+  color: #1c1814;
+  font-weight: 600;
+}
+.dropdown .dropdown-content a:hover,
+.dropdown .dropdown-content a:focus-visible {
+  background: #e1f2e8;
+  color: #1c1814;
+}
+.dropdown:focus-within .dropdown-content {
+  display: block;
+}
+.reader > div.content,
+.accessibility > div.content {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+}
+.reader > div.content > div.reader-filter {
+  width: 270px;
+  min-width: 270px;
+  max-width: 270px;
+  padding: 14px 10px;
+  border: 0;
+  background: #f4f1ec;
+}
+.reader > div.content > div.reader-filter ul li {
+  align-items: flex-start;
+  gap: 4px;
+  padding: 5px 4px;
+  line-height: 1.3;
+}
+.reader > div.content > div.reader-filter ul li span {
+  padding-top: 2px;
+  white-space: normal;
+}
+.reader > div.content > div.reader-filter > ul > li {
+  font-weight: 700;
+}
+#codeFilterClearButton {
+  width: auto;
+  margin: 0 0 10px 6px;
+  padding: 10px 16px;
+  font-size: 15px;
+}
+.reader > div.content > div.navTainer {
+  width: 38%;
+  min-width: 250px;
+  max-width: 380px;
+  padding: 10px;
+  border: 0;
+  background: #e7e3dc;
+}
+/* Grouping by the first author's gender adds little to a short list. */
+.reader > div.content > div.navTainer .navGroupSelect {
+  display: none;
+}
+.reader > div.content > div.navTainer .ref-sort-order {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px 10px;
+  border: 0;
+}
+.ref-sort-order label {
+  float: none !important;
+  width: auto !important;
+}
+#RefSortOrder {
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #1c1814;
+  font: 600 15px/1 Digits, Atkinson, system-ui, sans-serif;
+}
+.refMenuItem {
+  margin-bottom: 6px;
+}
+.refMenuItem > button {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  padding: 12px 34px 12px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: #1c1814;
+  line-height: 1.3;
+}
+.refMenuItem > button:hover,
+.refMenuItem > button:focus-visible {
+  background: #e1f2e8;
+}
+.refMenuItem > button > div.title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  white-space: normal;
+  font-weight: 700;
+}
+.refMenuItem > button > div.auth,
+.refMenuItem > button > div.date {
+  margin-top: 3px;
+  color: #5d554b;
+  font-style: normal;
+}
+.refMenuItem > button .refMenuItemLegend {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  float: none;
+}
+.refMenuItem.selected > button,
+.refMenuItem.selected > button:hover {
+  background: #4b371c;
+  color: #fff;
+}
+.refMenuItem.selected > button > div.auth,
+.refMenuItem.selected > button > div.date {
+  color: #d3ecdf;
+}
+.refMenuItem.selected .refMenuItemLegend {
+  outline: 2px solid #fff;
+}
+
+/* One study */
+.reader > div.content > div.read,
+.accessibility > div.content > div.read {
+  padding: 22px clamp(18px, 3vw, 44px) 32px;
+  border: 0;
+}
+.reader > div.content > div.read:focus {
+  outline: none;
+}
+.reader > div.content > div.read > h2 {
+  max-width: 34ch;
+  margin: 0 0 14px;
+  font: 800 clamp(20px, 2.4vw, 30px) / 1.15 Gabarito, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.reader > div.content > div.read hr {
+  display: none;
+}
+.reader > div.content > div.read > p {
+  max-width: 68ch;
+  margin: 0 0 20px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.reader > div.content > div.read:not(#Article) * {
+  text-align: left !important;
+  font-style: normal !important;
+}
+.reader ol.refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+}
+.reader ol.refs p {
+  margin: 0;
+  color: inherit;
+  font-size: 0;
+}
+.reader ol.refs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #008551;
+  color: #fff;
+  font: 700 16px/1.1 Gabarito, system-ui, sans-serif;
+  text-decoration: none;
+}
+.reader ol.refs a:hover {
+  background: #4b371c;
+}
+.reader > div.content > div.read > div.meta-data {
+  margin: 0;
+}
+.meta-data-item {
+  display: flex;
+  gap: 14px;
+  max-width: 68ch;
+  padding: 9px 0;
+  border-top: 2px solid #e7e3dc;
+}
+.meta-data-item.Title {
+  display: none;
+}
+.reader > div.content > div.read > div.meta-data > div.meta-data-item > label {
+  flex: none;
+  float: none;
+  width: 96px;
+  margin: 0;
+  padding: 0;
+  color: #5d554b;
+}
+.reader > div.content > div.read > div.meta-data > div.meta-data-item > span {
+  float: none;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+
+/* In a small frame the map itself is the filter, so the list gets the room. */
+@media (max-width: 1080px) {
+  .reader > div.content > div.reader-filter {
+    display: none;
+  }
+}
+
+/* On wide screens the ten outcome columns share the whole frame. */
+@media (min-width: 1100px) {
+  .pivot-table td.cell,
+  .pivot-table th.level-2 {
+    width: calc((100vw - 216px) / 10) !important;
+    min-width: calc((100vw - 216px) / 10) !important;
+    max-width: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .menu {
+    padding: 5px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .menu:after,
+  .menu .style-picker,
+  .menu-about {
+    display: none !important;
+  }
+  .menu .menu-item {
+    min-height: 44px;
+    padding: 6px 10px 6px 4px;
+  }
+  .menu .menu-item span {
+    font-size: 14px;
+  }
+  .pivot-table {
+    font-size: 11.5px;
+  }
+  .pivot-table .side-head th.level-1:not(.collapsed) {
+    display: none;
+  }
+  .pivot-table .side-head th.level-2 {
+    width: 104px;
+    min-width: 104px;
+    max-width: 104px;
+    padding: 6px;
+  }
+  .footer .inner {
+    display: none;
+  }
+  .reader > div.title {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+  }
+  .reader > div.title > div:first-child {
+    flex: 1 1 100%;
+  }
+  .reader > div.title > div:last-child {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+  .reader > div.title span {
+    font-size: 21px;
+  }
+  #filter-options {
+    display: none;
+  }
+  #searchFilter {
+    max-width: none;
+  }
+  /* The list scrolls sideways above the study, so the study keeps the height. */
+  .reader > div.content {
+    flex-direction: column;
+  }
+  .reader > div.content > div.navTainer {
+    flex: none;
+    width: 100%;
+    max-width: none;
+    padding: 8px 10px;
+  }
+  .reader > div.content > div.navTainer .ref-sort-order {
+    display: none;
+  }
+  .reader .nav > ul {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px !important;
+  }
+  .refMenuItem {
+    flex: 0 0 min(250px, 74%);
+    margin: 0;
+  }
+  .refMenuItem > button {
+    height: 100%;
+  }
+  .refMenuItem > button > div.title {
+    -webkit-line-clamp: 2;
+  }
+}
